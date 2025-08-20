@@ -1,0 +1,130 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Widget Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .demo-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+        .links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .links a {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        .status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .status.online {
+            border-left: 4px solid #28a745;
+        }
+        .status.offline {
+            border-left: 4px solid #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="status" id="status">Checking connection...</div>
+    
+    <div class="container">
+        <h1>🤖 Chatbot Widget Demo</h1>
+        <p>Your support chatbot should appear in the bottom-right corner</p>
+        
+        <div class="demo-section">
+            <h2>Test the Widget</h2>
+            <p>Click the blue button in the bottom-right corner to start chatting!</p>
+            <p>Try typing messages like:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>"Hello" or "Hi"</li>
+                <li>"I need help"</li>
+                <li>"What are your prices?"</li>
+                <li>"I have a technical issue"</li>
+            </ul>
+        </div>
+        
+        <div class="links">
+            <a href="/test.html">Simple Test Page</a>
+            <a href="http://localhost:3001/api/status" target="_blank">API Status</a>
+            <a href="http://localhost:3001/api/admin/sessions" target="_blank">View Sessions</a>
+        </div>
+    </div>
+
+    <!-- Widget Integration -->
+    <script>
+        // Check API status
+        async function checkStatus() {
+            try {
+                const response = await fetch('http://localhost:3001/api/status');
+                const data = await response.json();
+                document.getElementById('status').textContent = 'API: Online ✅';
+                document.getElementById('status').className = 'status online';
+            } catch (error) {
+                document.getElementById('status').textContent = 'API: Offline ❌';
+                document.getElementById('status').className = 'status offline';
+            }
+        }
+        
+        checkStatus();
+        setInterval(checkStatus, 30000); // Check every 30 seconds
+        
+        // Widget configuration
+        window.supportChatbotConfig = {
+            apiUrl: 'http://localhost:3001/api',
+            apiKey: 'demo-api-key',
+            userId: 'demo-user-' + Math.random().toString(36).substr(2, 9),
+            position: 'bottom-right',
+            theme: 'light'
+        };
+    </script>
+    <script src="/widget.js"></script>
+</body>
+</html>
